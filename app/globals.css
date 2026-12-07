@@ -17,9 +17,9 @@
   --color-duo-yellow: #FFC800;
   --color-duo-orange: #FF9600;
   
-  --color-primary-text: #1F2937;
-  --color-secondary-text: #4B5563;
-  --color-muted-text: #9CA3AF;
+  --color-primary-text: var(--foreground);
+  --color-secondary-text: var(--secondary-text);
+  --color-muted-text: var(--muted-foreground);
   
   --color-success: #58CC02;
   --color-warning: #FF9600;
@@ -71,6 +71,8 @@
   
   --background: #F9FAFB;
   --foreground: #1F2937;
+  --secondary-text: #4B5563;
+  --neo-shadow: #1F2937;
   
   --card: #FFFFFF;
   --card-foreground: #1F2937;
@@ -106,6 +108,48 @@
   --sidebar-accent-foreground: #1F2937;
   --sidebar-border: #1F2937;
   --sidebar-ring: #1CB0F6;
+}
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0B1120;
+  --foreground: #F1F5F9;
+  --secondary-text: #94A3B8;
+  --neo-shadow: #020617;
+
+  --card: #131C31;
+  --card-foreground: #F1F5F9;
+  --popover: #131C31;
+  --popover-foreground: #F1F5F9;
+
+  --primary: #1CB0F6;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #0F2942;
+  --secondary-foreground: #38BDF8;
+
+  --muted: #1E293B;
+  --muted-foreground: #94A3B8;
+
+  --accent: #1E293B;
+  --accent-foreground: #F1F5F9;
+
+  --destructive: #FF4B4B;
+  --destructive-foreground: #FFFFFF;
+
+  --border: #334155;
+  --input: #334155;
+  --ring: #38BDF8;
+
+  --sidebar: #111827;
+  --sidebar-foreground: #F1F5F9;
+  --sidebar-primary: #1CB0F6;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #1E293B;
+  --sidebar-accent-foreground: #F1F5F9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #38BDF8;
 }
 
 @layer base {
@@ -146,27 +190,27 @@
 }
 
 @utility shadow-neo-xs {
-  box-shadow: 1px 1px 0px 0px #1F2937;
+  box-shadow: 1px 1px 0px 0px var(--neo-shadow);
 }
 
 @utility shadow-neo {
-  box-shadow: 4px 4px 0px 0px #1F2937;
+  box-shadow: 4px 4px 0px 0px var(--neo-shadow);
 }
 
 @utility shadow-neo-sm {
-  box-shadow: 2px 2px 0px 0px #1F2937;
+  box-shadow: 2px 2px 0px 0px var(--neo-shadow);
 }
 
 @utility shadow-neo-lg {
-  box-shadow: 6px 6px 0px 0px #1F2937;
+  box-shadow: 6px 6px 0px 0px var(--neo-shadow);
 }
 
 @utility neo-btn {
-  @apply border-[3px] border-[#1F2937] shadow-neo font-bold transition-all active:translate-x-1 active:translate-y-1 active:shadow-none hover:-translate-y-0.5 hover:shadow-neo-lg rounded-2xl;
+  @apply border-[3px] border-border shadow-neo font-bold transition-all active:translate-x-1 active:translate-y-1 active:shadow-none hover:-translate-y-0.5 hover:shadow-neo-lg rounded-2xl;
 }
 
 @utility neo-card {
-  @apply border-[3px] border-[#1F2937] shadow-neo bg-card rounded-2xl;
+  @apply border-[3px] border-border shadow-neo bg-card rounded-2xl;
 }
 
 @utility pb-safe {
@@ -211,4 +255,71 @@
   .hide-scrollbar::-webkit-scrollbar {
     display: none;
   }
+}
+
+/* Dark-mode harmonization for legacy hardcoded light utility classes */
+.dark .bg-white:not(.diagram-surface) {
+  background-color: var(--card) !important;
+}
+.dark .bg-white\/95 {
+  background-color: rgba(19, 28, 49, 0.95) !important;
+}
+.dark .bg-white\/85 {
+  background-color: rgba(19, 28, 49, 0.85) !important;
+}
+.dark .bg-\[\#FAFBFF\],
+.dark .bg-\[\#F9FAFB\],
+.dark .bg-\[\#F3F4F6\],
+.dark .bg-\[\#F8FAFC\] {
+  background-color: #182238 !important;
+}
+.dark .bg-\[\#FFF8EE\] {
+  background-color: #241D14 !important;
+}
+.dark .bg-\[\#FFF1F2\],
+.dark .bg-\[\#FFF1F2\]\/70,
+.dark .bg-\[\#FFF2F2\] {
+  background-color: #29161E !important;
+}
+.dark .bg-\[\#F4FDF0\] {
+  background-color: #132619 !important;
+}
+.dark .bg-\[\#F0F9FF\],
+.dark .bg-\[\#E5F6FF\],
+.dark .bg-\[\#DDF4FF\] {
+  background-color: #102A43 !important;
+}
+.dark .bg-\[\#FFE5E5\] {
+  background-color: #32161B !important;
+}
+.dark .bg-\[\#FFF2DE\] {
+  background-color: #2E2111 !important;
+}
+.dark .text-\[\#1F2937\],
+.dark .hover\:text-\[\#1F2937\]:hover {
+  color: var(--foreground) !important;
+}
+.dark .border-\[\#1F2937\] {
+  border-color: var(--border) !important;
+}
+.dark .bg-gray-50,
+.dark .bg-gray-100,
+.dark .bg-\[\#E5E7EB\],
+.dark .bg-\[\#F0F4FF\],
+.dark .hover\:bg-\[\#F3F4F6\]:hover,
+.dark .hover\:bg-\[\#F8FAFC\]:hover,
+.dark .hover\:bg-\[\#E5E7EB\]:hover,
+.dark .hover\:bg-gray-50:hover,
+.dark .hover\:bg-gray-100:hover,
+.dark .hover\:bg-white:hover,
+.dark .hover\:bg-\[\#FFF8EE\]:hover,
+.dark .hover\:bg-\[\#FFF2F2\]:hover,
+.dark .hover\:bg-\[\#FFF0F5\]:hover {
+  background-color: var(--muted) !important;
+}
+.dark .bg-\[\#E5F9D6\] {
+  background-color: #132619 !important;
+}
+.dark .diagram-surface {
+  background-color: #ffffff !important;
 }

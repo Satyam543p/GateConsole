@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 230" width="380" height="230">
+  <rect width="380" height="230" fill="#ffffff"/>
+  <!-- Axes -->
+  <line x1="60" y1="190" x2="355" y2="190" stroke="#1F2937" stroke-width="2"/>
+  <line x1="60" y1="190" x2="60" y2="20" stroke="#1F2937" stroke-width="2"/>
+  <!-- Gridlines & Y labels (10 to 80, step 10 => 190 - y*2) -->
+  <g stroke="#E5E7EB" stroke-width="1">
+    <line x1="60" y1="170" x2="345" y2="170"/>
+    <line x1="60" y1="150" x2="345" y2="150"/>
+    <line x1="60" y1="130" x2="345" y2="130"/>
+    <line x1="60" y1="110" x2="345" y2="110"/>
+    <line x1="60" y1="90" x2="345" y2="90"/>
+    <line x1="60" y1="70" x2="345" y2="70"/>
+    <line x1="60" y1="50" x2="345" y2="50"/>
+    <line x1="60" y1="30" x2="345" y2="30"/>
+  </g>
+  <g font-family="sans-serif" font-size="10" fill="#374151" text-anchor="end">
+    <text x="54" y="173">10</text>
+    <text x="54" y="153">20</text>
+    <text x="54" y="133">30</text>
+    <text x="54" y="113">40</text>
+    <text x="54" y="93">50</text>
+    <text x="54" y="73">60</text>
+    <text x="54" y="53">70</text>
+    <text x="54" y="33">80</text>
+  </g>
+  <!-- Y-axis title -->
+  <text x="18" y="105" font-family="sans-serif" font-size="10" font-weight="bold" fill="#1F2937" transform="rotate(-90 18 105)" text-anchor="middle">Production of food grain (1000 tons)</text>
+  <!-- Bars: 1997:25, 1998:40, 1999:70, 2000:45, 2001:55, 2002:65 -->
+  <g fill="#CBD5E1" stroke="#1F2937" stroke-width="1.5">
+    <rect x="78" y="140" width="26" height="50"/>
+    <rect x="122" y="110" width="26" height="80"/>
+    <rect x="166" y="50" width="26" height="140"/>
+    <rect x="210" y="100" width="26" height="90"/>
+    <rect x="254" y="80" width="26" height="110"/>
+    <rect x="298" y="60" width="26" height="130"/>
+  </g>
+  <!-- Value labels -->
+  <g font-family="sans-serif" font-size="10" font-weight="bold" fill="#1F2937" text-anchor="middle">
+    <text x="91" y="135">25</text>
+    <text x="135" y="105">40</text>
+    <text x="179" y="45">70</text>
+    <text x="223" y="95">45</text>
+    <text x="267" y="75">55</text>
+    <text x="311" y="55">65</text>
+  </g>
+  <!-- X-axis labels -->
+  <g font-family="sans-serif" font-size="10" fill="#374151" text-anchor="middle">
+    <text x="91" y="206">1997</text>
+    <text x="135" y="206">1998</text>
+    <text x="179" y="206">1999</text>
+    <text x="223" y="206">2000</text>
+    <text x="267" y="206">2001</text>
+    <text x="311" y="206">2002</text>
+    <text x="355" y="206" font-weight="bold">Year</text>
+  </g>
+</svg>

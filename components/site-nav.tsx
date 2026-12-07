@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { cn } from "@/lib/utils"
@@ -14,6 +14,8 @@ import {
   Target,
   UserCircle2,
   Calendar,
+  Sun,
+  Moon,
 } from "lucide-react"
 import { useSettings, useDailyChallenge } from "@/lib/storage/hooks"
 import { EXAMS, GATE_DOMAINS } from "@/lib/exams/registry"
@@ -32,6 +34,20 @@ export function SiteNav() {
   const pathname = usePathname()
   const [isExpanded, setIsExpanded] = useState(false)
   const [showProfileMenu, setShowProfileMenu] = useState(false)
+  const [isDark, setIsDark] = useState(true)
+
+  useEffect(() => {
+    setIsDark(document.documentElement.classList.contains("dark"))
+  }, [])
+
+  const toggleTheme = () => {
+    const next = !isDark
+    setIsDark(next)
+    document.documentElement.classList.toggle("dark", next)
+    try {
+      localStorage.setItem("gateconsole-theme", next ? "dark" : "light")
+    } catch {}
+  }
   const { settings } = useSettings()
   const { streak: dailyStreak, loading: dailyLoading } = useDailyChallenge()
 
@@ -144,6 +160,27 @@ export function SiteNav() {
 
             <InstallPrompt isExpanded={isExpanded} isMobile={false} />
 
+            <button
+              type="button"
+              onClick={toggleTheme}
+              title={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+              className={cn(
+                "flex items-center gap-4 px-3 py-2.5 rounded-[12px] transition-colors relative overflow-hidden text-muted-foreground hover:bg-muted hover:text-primary-text border-[2px] border-transparent cursor-pointer"
+              )}
+            >
+              {isDark ? (
+                <Sun className="size-5 shrink-0 text-[#FFC800]" />
+              ) : (
+                <Moon className="size-5 shrink-0 text-[#1CB0F6]" />
+              )}
+              <span className={cn(
+                "text-[13px] font-bold whitespace-nowrap transition-opacity duration-150",
+                isExpanded ? "opacity-100" : "opacity-0 w-0"
+              )}>
+                {isDark ? "Light Mode" : "Dark Mode"}
+              </span>
+            </button>
+
             <Link
               href="/settings"
               title="Settings"
@@ -172,6 +209,14 @@ export function SiteNav() {
         
         <div className="flex items-center gap-2">
           <InstallPrompt isExpanded={true} isMobile={true} />
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={isDark ? "Switch to Light Mode" : "Switch to Dark Mode"}
+            className="flex items-center justify-center size-8 rounded-full bg-card border-[2px] border-border shadow-neo-xs active:translate-y-0.5 transition-all shrink-0"
+          >
+            {isDark ? <Sun className="size-4 text-[#FFC800]" /> : <Moon className="size-4 text-[#1CB0F6]" />}
+          </button>
           {/* STREAK BADGE */}
           <div className="flex items-center gap-1.5 bg-[#FF9600] border-[2px] border-[#1F2937] text-white px-3 py-1.5 rounded-full shadow-neo-xs">
             <Flame className="size-4 fill-white text-white animate-pulse" strokeWidth={2} />

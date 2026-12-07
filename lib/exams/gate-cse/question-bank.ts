@@ -3,6 +3,7 @@
  */
 
 import type { Question, TestDefinition } from "../../test-types"
+import { MADE_EASY_FST_1_QUESTIONS, MADE_EASY_FST_1_TEST } from "./made-easy-fst-1"
 
 export const QUESTIONS: Question[] = [
 {
@@ -20230,7 +20231,8 @@ export const QUESTIONS: Question[] = [
     "answer": 60,
     "explanation": "### Meeting Time Invariant:\n- Relative speed in opposite directions $= 15 + 25 = 40\\text{ m/s}$.\n- Time between consecutive meetings $= 600 / 40 = 15\\text{ seconds}$.\n- Time for 4th meeting $= 4 \\times 15 = 60\\text{ seconds}$.",
     "source": "GATE High-Yield Model"
-  }
+  },
+  ...MADE_EASY_FST_1_QUESTIONS
 ]
 
 export const TESTS: TestDefinition[] = [
@@ -24427,7 +24429,8 @@ export const TESTS: TestDefinition[] = [
       "em-adv-049",
       "em-adv-050"
     ]
-  }
+  },
+  MADE_EASY_FST_1_TEST
 ]
 
 export const QUESTION_MAP: Map<string, Question> = new Map(

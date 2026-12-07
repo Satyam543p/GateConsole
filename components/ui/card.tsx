@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils"
 
 const Card = React.forwardRef<
   HTMLDivElement,
-  React.HTMLAttributes<HTMLDivElement> & { accentBorder?: 'blue' | 'pink' | 'green' | 'amber' }
+  React.HTMLAttributes<HTMLDivElement> & { accentBorder?: 'blue' | 'pink' | 'green' | 'amber' | 'crimson' }
 >(({ className, accentBorder, ...props }, ref) => {
   return (
     <div
@@ -14,6 +14,7 @@ const Card = React.forwardRef<
         accentBorder === 'pink' && "border-[#CE82FF]",
         accentBorder === 'green' && "border-[#58CC02]",
         accentBorder === 'amber' && "border-[#FF9600]",
+        accentBorder === 'crimson' && "border-[#E11D48]",
         className
       )}
       {...props}

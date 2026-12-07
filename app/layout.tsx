@@ -2,7 +2,6 @@ import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
 import { Nunito, DM_Sans } from 'next/font/google'
 import { SiteNav } from '@/components/site-nav'
-import { StaleBackupBanner } from '@/components/stale-backup-banner'
 import 'katex/dist/katex.min.css'
 import './globals.css'
 
@@ -64,10 +63,10 @@ export const viewport: Viewport = {
   initialScale: 1,
   maximumScale: 1, // Prevents zooming on input focus on mobile
   viewportFit: 'cover',
-  colorScheme: 'light',
+  colorScheme: 'dark light',
   themeColor: [
+    { media: '(prefers-color-scheme: dark)', color: '#0B1120' },
     { media: '(prefers-color-scheme: light)', color: '#1CB0F6' },
-    { media: '(prefers-color-scheme: dark)', color: '#1CB0F6' },
   ],
 }
 
@@ -83,13 +82,20 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background overflow-x-hidden ${_nunito.variable} ${_dmSans.variable}`}
+      suppressHydrationWarning
+      className={`dark bg-background overflow-x-hidden ${_nunito.variable} ${_dmSans.variable}`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem('gateconsole-theme');if(t==='light'){document.documentElement.classList.remove('dark')}else{document.documentElement.classList.add('dark')}}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="antialiased min-h-screen bg-background text-primary-text font-sans relative flex flex-col overflow-x-hidden max-w-full">
         <BackgroundElements />
         <SiteNav />
         <LayoutWrapper>
-          <StaleBackupBanner />
           <KeyboardShortcutsModal />
           {children}
         </LayoutWrapper>
