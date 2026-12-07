@@ -13,6 +13,7 @@ import { LOCAL_USER_ID, GATE_CSE_EXAM_ID } from "@/lib/domain/types"
 import { cn } from "@/lib/utils"
 import Latex from "react-latex-next"
 import { FormattedContent, InlineFormatted } from "@/components/formatted-content"
+import { QuestionMedia } from "@/components/diagram-renderer"
 
 type OutcomeFilter = "all" | "correct" | "wrong" | "skipped" | "flagged"
 
@@ -595,11 +596,7 @@ export function ResultReview({ attemptId }: { attemptId: string }) {
 
                 <div className="px-5 py-6">
                   <FormattedContent content={q.text} />
-                  {q.code && (
-                    <pre className="mt-4 overflow-x-auto border-[3px] border-border rounded-xl bg-[#1F2937] p-5 font-mono text-[11px] sm:text-[13px] leading-relaxed text-white shadow-neo-sm custom-scrollbar">
-                      {q.code}
-                    </pre>
-                  )}
+                  <QuestionMedia imageUrl={q.imageUrl} code={q.code} className="mt-4" />
 
                   <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3 font-mono text-xs font-bold">
                     <div className="flex flex-col gap-1">

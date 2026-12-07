@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200" width="320" height="200">
+  <rect width="320" height="200" fill="#ffffff"/>
+  <!-- Ground AC -->
+  <line x1="40" y1="170" x2="260" y2="170" stroke="#1F2937" stroke-width="2.5"/>
+  <!-- Pole AB (3m) -->
+  <line x1="60" y1="170" x2="60" y2="80" stroke="#1F2937" stroke-width="2.5"/>
+  <!-- Pole CD (4m) -->
+  <line x1="240" y1="170" x2="240" y2="50" stroke="#1F2937" stroke-width="2.5"/>
+  <!-- Rope AD (from A(60,170) to D(240,50)) -->
+  <line x1="60" y1="170" x2="240" y2="50" stroke="#374151" stroke-width="1.8"/>
+  <!-- Rope BC (from B(60,80) to C(240,170)) -->
+  <line x1="60" y1="80" x2="240" y2="170" stroke="#374151" stroke-width="1.8"/>
+  <!-- Intersection F: x = 60 + 180*(3/7) = 137.14, y = 170 - 120*(3/7) = 118.57 -->
+  <line x1="137" y1="170" x2="137" y2="119" stroke="#1899D6" stroke-width="2.5"/>
+  <circle cx="137" cy="119" r="3.5" fill="#1899D6"/>
+  <!-- Labels -->
+  <text x="55" y="186" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1F2937">A</text>
+  <text x="55" y="72" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1F2937">B</text>
+  <text x="236" y="186" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1F2937">C</text>
+  <text x="236" y="42" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1F2937">D</text>
+  <text x="133" y="186" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1899D6">E</text>
+  <text x="133" y="109" font-family="sans-serif" font-size="13" font-weight="bold" fill="#1899D6">F</text>
+  <text x="28" y="130" font-family="sans-serif" font-size="12" font-weight="bold" fill="#374151">3 m</text>
+  <text x="248" y="115" font-family="sans-serif" font-size="12" font-weight="bold" fill="#374151">4 m</text>
+</svg>

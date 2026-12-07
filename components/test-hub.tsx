@@ -14,7 +14,11 @@ import { cn } from "@/lib/utils"
 import { Card } from "@/components/ui/card"
 import { Terminal, Code, Cpu, Database, Network } from "lucide-react"
 
-type Filter = "all" | "subject" | "mock"
+type Filter = "all" | "made-easy" | "subject" | "mock"
+
+function isMadeEasyTest(test: TestDefinition): boolean {
+  return test.id.startsWith("mock-made-easy") || test.title.toLowerCase().includes("made easy")
+}
 
 function TestCard({ test }: { test: TestDefinition }) {
   const { attempts, ready } = useAttempts()
@@ -45,25 +49,36 @@ function TestCard({ test }: { test: TestDefinition }) {
     )
   }
 
+  const isMadeEasy = isMadeEasyTest(test)
   const isMock = test.kind === "mock"
   const isPyq = test.id.includes("pyq") || test.title.includes("Official GATE PYQ")
-  const cardBorderAccent = isPyq ? "amber" : isMock ? "pink" : "blue"
+  const cardBorderAccent = isMadeEasy ? "crimson" : isPyq ? "amber" : isMock ? "pink" : "blue"
 
   return (
-    <Card accentBorder={cardBorderAccent} className="flex flex-col p-3 sm:p-4 md:p-5 group h-full">
+    <Card
+      accentBorder={cardBorderAccent}
+      className={cn(
+        "flex flex-col p-3 sm:p-4 md:p-5 group h-full",
+        isMadeEasy && "bg-[#FFF1F2]/70"
+      )}
+    >
       <div className="flex items-start justify-between gap-2 md:gap-3">
         <div>
           <span
             className={cn(
               "inline-flex items-center gap-1 md:gap-1.5 px-2 md:px-3 py-0.5 md:py-1 rounded-[6px] md:rounded-[8px] font-heading text-[9px] md:text-[12px] tracking-wide uppercase font-black border-[2px] border-[#1F2937] shadow-neo-sm",
-              isPyq
+              isMadeEasy
+                ? "bg-[#E11D48] text-white"
+                : isPyq
                 ? "bg-[#FF9600] text-white"
                 : isMock
                 ? "bg-[#CE82FF] text-white"
                 : "bg-[#1CB0F6] text-white",
             )}
           >
-            {isPyq ? (
+            {isMadeEasy ? (
+              <><Sparkles className="size-3 md:size-4 fill-white" /> MADE EASY</>
+            ) : isPyq ? (
               <><Star className="size-3 md:size-4 fill-white" /> Official PYQ</>
             ) : isMock ? (
               <><Layers className="size-3 md:size-4" strokeWidth={3} /> Full Mock</>
@@ -231,10 +246,12 @@ export function TestHub() {
   }
 
   const counts = useMemo(() => {
-    const mockCount = TESTS.filter(t => t.kind === "mock").length
+    const madeEasyCount = TESTS.filter(isMadeEasyTest).length
+    const mockCount = TESTS.filter(t => t.kind === "mock" && !isMadeEasyTest(t)).length
     const subjectCount = TESTS.filter(t => t.kind === "subject").length
     return {
       all: TESTS.length,
+      madeEasy: madeEasyCount,
       subject: subjectCount,
       mock: mockCount,
     }
@@ -249,7 +266,11 @@ export function TestHub() {
   // Filter tests based on mode, selected subject, and search query
   const tests = useMemo(() => {
     let filtered = TESTS
-    if (filter !== "all") {
+    if (filter === "made-easy") {
+      filtered = filtered.filter(isMadeEasyTest)
+    } else if (filter === "mock") {
+      filtered = filtered.filter((t) => t.kind === "mock" && !isMadeEasyTest(t))
+    } else if (filter !== "all") {
       filtered = filtered.filter((t) => t.kind === filter)
     }
 
@@ -311,11 +332,12 @@ export function TestHub() {
 
       {/* Filter Tabs & Search Controls */}
       <div className="flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center justify-between">
-        {/* 3-Pill Tab Layout (Responsive grid) */}
-        <div className="grid grid-cols-3 gap-1 p-1 bg-white border-2 border-[#1F2937] rounded-[16px] shadow-neo-sm w-full sm:w-auto">
+        {/* 4-Pill Tab Layout (Responsive grid) */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-1 p-1 bg-white border-2 border-[#1F2937] rounded-[16px] shadow-neo-sm w-full sm:w-auto">
           {(
             [
               ["all", `All (${counts.all})`],
+              ["made-easy", `MADE EASY (${counts.madeEasy})`],
               ["subject", `Drills (${counts.subject})`],
               ["mock", `Mocks (${counts.mock})`],
             ] as [Filter, string][]
@@ -621,19 +643,63 @@ export function TestHub() {
             </p>
           )}
           
-          <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
-            {tests.length > 0 ? (
-              tests.map((t) => (
-                <TestCard key={t.id} test={t} />
-              ))
-            ) : (
-              <div className="col-span-full py-12 text-center text-secondary-text bg-white border-2 border-[#1F2937] rounded-[24px] shadow-neo-sm">
-                <FileText className="size-12 mx-auto mb-4 opacity-30" />
-                <p className="font-heading font-bold text-[18px]">No tests matching your criteria.</p>
-                <p className="text-[14px] mt-1">Try a different search term or category filter.</p>
+          {(() => {
+            // Newest MADE EASY tests appear first at the top of the MADE EASY section
+            const madeEasyList = tests.filter(isMadeEasyTest).slice().reverse()
+            const otherList = tests.filter((t) => !isMadeEasyTest(t))
+
+            if (tests.length === 0) {
+              return (
+                <div className="py-12 text-center text-secondary-text bg-white border-2 border-[#1F2937] rounded-[24px] shadow-neo-sm">
+                  <FileText className="size-12 mx-auto mb-4 opacity-30" />
+                  <p className="font-heading font-bold text-[18px]">No tests matching your criteria.</p>
+                  <p className="text-[14px] mt-1">Try a different search term or category filter.</p>
+                </div>
+              )
+            }
+
+            return (
+              <div className="space-y-8">
+                {madeEasyList.length > 0 && (
+                  <section className="space-y-4">
+                    <div className="flex flex-wrap items-center justify-between gap-2 bg-[#FFF1F2] border-2 border-[#E11D48] rounded-2xl px-4 py-3 shadow-neo-sm">
+                      <div className="flex items-center gap-2.5">
+                        <span className="inline-flex items-center gap-1.5 bg-[#E11D48] text-white px-2.5 py-1 rounded-lg font-heading font-black text-xs uppercase tracking-wider border-2 border-[#1F2937]">
+                          <Sparkles className="size-3.5 fill-white" /> MADE EASY
+                        </span>
+                        <h2 className="font-heading font-black text-sm sm:text-base text-[#1F2937] uppercase tracking-tight">
+                          MADE EASY Mock Test Series
+                        </h2>
+                      </div>
+                      <span className="font-mono text-xs font-bold text-[#E11D48]">
+                        {madeEasyList.length} Test{madeEasyList.length === 1 ? "" : "s"} &middot; Latest First
+                      </span>
+                    </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+                      {madeEasyList.map((t) => (
+                        <TestCard key={t.id} test={t} />
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {otherList.length > 0 && (
+                  <section className="space-y-4">
+                    {madeEasyList.length > 0 && (
+                      <h2 className="font-heading font-black text-sm sm:text-base text-[#1F2937] uppercase tracking-wider">
+                        GATE PYQs, Mocks &amp; Subject Drills
+                      </h2>
+                    )}
+                    <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 md:gap-6">
+                      {otherList.map((t) => (
+                        <TestCard key={t.id} test={t} />
+                      ))}
+                    </div>
+                  </section>
+                )}
               </div>
-            )}
-          </div>
+            )
+          })()}
         </div>
       )}
 

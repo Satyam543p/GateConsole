@@ -42,3 +42,48 @@ export function DiagramRenderer({ url, className }: { url?: string; className?: 
     </div>
   )
 }
+
+function isSvgDiagram(code?: string): boolean {
+  if (!code) return false
+  const c = code.trim()
+  return (
+    (c.startsWith("<svg") && c.includes("</svg>") && c.length < 50_000) ||
+    c.startsWith("data:image/svg+xml")
+  )
+}
+
+/**
+ * Renders question media (`imageUrl` and/or `code`), treating self-contained
+ * SVG payloads in `code` as visual diagrams rather than raw XML text.
+ */
+export function QuestionMedia({
+  imageUrl,
+  code,
+  className,
+}: {
+  imageUrl?: string
+  code?: string
+  className?: string
+}) {
+  if (!imageUrl && !code) return null
+
+  return (
+    <div className={className}>
+      {imageUrl && (
+        <div className="diagram-surface my-2 border-3 border-border rounded-xl bg-white p-4 shadow-neo-sm overflow-hidden flex justify-center">
+          <DiagramRenderer url={imageUrl} className="my-0" />
+        </div>
+      )}
+      {code &&
+        (isSvgDiagram(code) ? (
+          <div className="diagram-surface my-2 border-3 border-border rounded-xl bg-white p-4 shadow-neo-sm overflow-hidden flex justify-center">
+            <DiagramRenderer url={code.trim()} className="my-0" />
+          </div>
+        ) : (
+          <pre className="overflow-x-auto border-3 border-border rounded-xl bg-[#1F2937] p-5 font-mono text-[11px] sm:text-[13px] leading-relaxed text-white shadow-neo-sm custom-scrollbar">
+            {code}
+          </pre>
+        ))}
+    </div>
+  )
+}
