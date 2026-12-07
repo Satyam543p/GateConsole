@@ -267,45 +267,75 @@
 .dark .bg-white\/85 {
   background-color: rgba(19, 28, 49, 0.85) !important;
 }
+/* Neutral light grays */
 .dark .bg-\[\#FAFBFF\],
 .dark .bg-\[\#F9FAFB\],
+.dark .bg-\[\#F8FAFC\],
 .dark .bg-\[\#F3F4F6\],
-.dark .bg-\[\#F8FAFC\] {
+.dark .bg-\[\#F3F4F6\]\/60,
+.dark .bg-\[\#F1F5F9\],
+.dark .bg-\[\#E5E7EB\],
+.dark .bg-\[\#E2E8F0\],
+.dark .bg-gray-50,
+.dark .bg-gray-100 {
   background-color: #182238 !important;
 }
-.dark .bg-\[\#FFF8EE\] {
-  background-color: #241D14 !important;
-}
-.dark .bg-\[\#FFF1F2\],
-.dark .bg-\[\#FFF1F2\]\/70,
-.dark .bg-\[\#FFF2F2\] {
-  background-color: #29161E !important;
-}
-.dark .bg-\[\#F4FDF0\] {
-  background-color: #132619 !important;
-}
+/* Blue / Indigo pastels */
 .dark .bg-\[\#F0F9FF\],
 .dark .bg-\[\#E5F6FF\],
-.dark .bg-\[\#DDF4FF\] {
+.dark .bg-\[\#DDF4FF\],
+.dark .bg-\[\#F0F4FF\],
+.dark .bg-\[\#E8EEFF\],
+.dark .bg-\[\#EEF1FE\] {
   background-color: #102A43 !important;
 }
-.dark .bg-\[\#FFE5E5\] {
-  background-color: #32161B !important;
+/* Green / Mint pastels */
+.dark .bg-\[\#F4FDF0\],
+.dark .bg-\[\#F0FFF4\],
+.dark .bg-\[\#F0FDF4\]\/50,
+.dark .bg-\[\#E5F9D6\],
+.dark .bg-\[\#E6F7E1\],
+.dark .bg-\[\#D1FAE5\]\/30 {
+  background-color: #12271D !important;
 }
-.dark .bg-\[\#FFF2DE\] {
-  background-color: #2E2111 !important;
+/* Purple / Lavender pastels */
+.dark .bg-\[\#F3E8FF\] {
+  background-color: #221636 !important;
 }
+/* Warm Amber / Cream pastels */
+.dark .bg-\[\#FFF8EE\],
+.dark .bg-\[\#FFF9E5\],
+.dark .bg-\[\#FFF9E6\],
+.dark .bg-\[\#FFF4D6\],
+.dark .bg-\[\#FFF2DE\],
+.dark .bg-\[\#FEF3C7\]\/50 {
+  background-color: #292013 !important;
+}
+/* Rose / Red pastels */
+.dark .bg-\[\#FFF1F2\],
+.dark .bg-\[\#FFF1F2\]\/70,
+.dark .bg-\[\#FFF2F2\],
+.dark .bg-\[\#FFE5E5\],
+.dark .bg-\[\#FFF0F5\] {
+  background-color: #2D151D !important;
+}
+/* Text & Border harmonization */
 .dark .text-\[\#1F2937\],
 .dark .hover\:text-\[\#1F2937\]:hover {
   color: var(--foreground) !important;
 }
+/* Keep dark ink text on bright yellow/gold badges */
+.dark .bg-\[\#FFC800\],
+.dark .bg-\[\#FFC800\] .text-\[\#1F2937\],
+.dark .bg-\[\#FFC700\],
+.dark .bg-\[\#FFC700\] .text-\[\#1F2937\],
+.dark .bg-\[\#FFB020\],
+.dark .bg-\[\#FFB020\] .text-\[\#1F2937\] {
+  color: #1F2937 !important;
+}
 .dark .border-\[\#1F2937\] {
   border-color: var(--border) !important;
 }
-.dark .bg-gray-50,
-.dark .bg-gray-100,
-.dark .bg-\[\#E5E7EB\],
-.dark .bg-\[\#F0F4FF\],
 .dark .hover\:bg-\[\#F3F4F6\]:hover,
 .dark .hover\:bg-\[\#F8FAFC\]:hover,
 .dark .hover\:bg-\[\#E5E7EB\]:hover,
@@ -316,9 +346,6 @@
 .dark .hover\:bg-\[\#FFF2F2\]:hover,
 .dark .hover\:bg-\[\#FFF0F5\]:hover {
   background-color: var(--muted) !important;
-}
-.dark .bg-\[\#E5F9D6\] {
-  background-color: #132619 !important;
 }
 .dark .diagram-surface {
   background-color: #ffffff !important;
