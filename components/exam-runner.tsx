@@ -170,6 +170,8 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
   const questionEnteredAt = useRef<number>(0)
   const submittedRef = useRef(false)
   const questionBodyRef = useRef<HTMLDivElement>(null)
+  const middleScrollRef = useRef<HTMLDivElement>(null)
+  const mobileActivePillRef = useRef<HTMLButtonElement>(null)
 
   const current = questions[index]
   const totalMarks = questions.reduce((s, q) => s + q.marks, 0)
@@ -193,6 +195,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
         window.scrollTo({ top: 0, behavior: "smooth" })
       }
       questionBodyRef.current?.scrollTo({ top: 0, behavior: "smooth" })
+      middleScrollRef.current?.scrollTo({ top: 0, behavior: "smooth" })
     },
     [commitTime, questions.length],
   )
@@ -310,6 +313,11 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
     }, 1000)
     return () => window.clearInterval(id)
   }, [isUntimedDrill, started, submit])
+
+  useEffect(() => {
+    if (!started) return
+    mobileActivePillRef.current?.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" })
+  }, [index, started])
 
   /* ---------------- mark visited + reset NAT draft on navigation ---------------- */
   useEffect(() => {
@@ -442,7 +450,8 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
       <div className="h-dvh overflow-hidden flex flex-col relative z-10">
         <header className="shrink-0 z-30 border-b-2 border-border/40 bg-card/95 backdrop-blur-md px-4 py-2 md:px-8 flex items-center justify-between">
           <Link href="/" className="inline-flex items-center hover:opacity-90 transition-opacity">
-            <Logo isExpanded={true} />
+            <span className="hidden min-[360px]:inline-flex"><Logo isExpanded={true} /></span>
+            <span className="inline-flex min-[360px]:hidden"><Logo isExpanded={false} /></span>
           </Link>
           <Link
             href="/tests"
@@ -541,7 +550,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
         )}
 
         {!savedSession && (
-          <div className="fixed bottom-4 left-4 right-4 md:sticky md:bottom-4 z-40 md:mt-8">
+          <div className="fixed bottom-4 left-4 right-4 pb-safe md:pb-0 md:sticky md:bottom-4 z-40 md:mt-8">
             <button
               type="button"
               onClick={() => {
@@ -563,29 +572,28 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
 
   /* ================= exam screen ================= */
   return (
-    <div className="flex min-h-dvh lg:h-dvh lg:overflow-hidden flex-col relative z-10">
+    <div className="flex h-dvh overflow-hidden flex-col relative z-10">
       {/* top bar */}
-      <header className="relative z-30 border-b-3 border-border bg-card shadow-sm md:sticky md:top-0 lg:shrink-0">
-        <div className="mx-auto flex max-w-[1600px] flex-wrap items-center gap-y-2 gap-x-4 px-4 py-2 md:px-6">
-          <div className="shrink-0 flex items-center gap-3">
+      <header className="shrink-0 z-30 border-b-3 border-border bg-card shadow-sm">
+        <div className="mx-auto flex max-w-[1600px] flex-wrap md:flex-nowrap items-center gap-y-1.5 gap-x-2 md:gap-x-4 px-3 py-2 md:px-6">
+          <div className="shrink-0 flex items-center gap-2 md:gap-3">
             <Logo isExpanded={true} />
             <span className="hidden md:block h-6 w-0.5 bg-border/60" aria-hidden="true" />
           </div>
-          <div className="min-w-0 flex-1 md:flex-none">
-            <p className="truncate font-bold text-sm tracking-wide text-foreground" title={test.title}>{test.title}</p>
-            <p className="font-mono text-[11px] font-semibold tabular-nums text-muted-foreground">
+          <div className="order-last w-full flex items-center justify-between gap-2 pt-1.5 border-t border-border/40 md:order-none md:w-auto md:min-w-0 md:flex-initial md:block md:pt-0 md:border-t-0">
+            <p className="truncate font-bold text-xs md:text-sm tracking-wide text-foreground" title={test.title}>{test.title}</p>
+            <p className="shrink-0 font-mono text-[10px] md:text-[11px] font-semibold tabular-nums text-muted-foreground">
               {answeredCount}/{questions.length} answered
-              {markedCount > 0 && <span className="text-[#CE82FF]"> · {markedCount} flagged</span>}
+              {markedCount > 0 && <span className="text-[#CE82FF]"> &middot; {markedCount} flagged</span>}
             </p>
           </div>
-
           {/* Tools: Question Paper, Calculator & Scratchpad */}
-          <div className="ml-auto flex items-center gap-1.5 md:gap-3 font-mono text-[11px]">
+          <div className="ml-auto flex items-center gap-1 md:gap-3 font-mono text-[11px]">
             <button
               type="button"
               onClick={() => setShowQuestionPaper(!showQuestionPaper)}
               className={cn(
-                "flex items-center justify-center size-11 md:size-auto md:px-3 md:py-1.5 md:gap-1.5 border-2 rounded-xl transition-colors font-bold",
+                "flex items-center justify-center size-9 md:size-auto md:px-3 md:py-1.5 md:gap-1.5 border-2 rounded-xl transition-colors font-bold",
                 showQuestionPaper
                   ? "border-[#CE82FF] bg-[#CE82FF]/10 text-[#CE82FF]"
                   : "border-border bg-background text-secondary-text hover:text-foreground"
@@ -599,7 +607,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
               type="button"
               onClick={() => setShowCalc(!showCalc)}
               className={cn(
-                "flex items-center justify-center size-11 md:size-auto md:px-3 md:py-1.5 md:gap-1.5 border-2 rounded-xl transition-colors font-bold",
+                "flex items-center justify-center size-9 md:size-auto md:px-3 md:py-1.5 md:gap-1.5 border-2 rounded-xl transition-colors font-bold",
                 showCalc
                   ? "border-[#1CB0F6] bg-[#1CB0F6]/10 text-[#1CB0F6]"
                   : "border-border bg-background text-secondary-text hover:text-foreground"
@@ -612,7 +620,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
               type="button"
               onClick={() => setShowScratchpad(!showScratchpad)}
               className={cn(
-                "flex items-center justify-center size-11 md:size-auto md:px-3 md:py-1.5 md:gap-1.5 border-2 rounded-xl transition-colors font-bold",
+                "flex items-center justify-center size-9 md:size-auto md:px-3 md:py-1.5 md:gap-1.5 border-2 rounded-xl transition-colors font-bold",
                 showScratchpad
                   ? "border-[#FF9600] bg-[#FF9600]/10 text-[#FF9600]"
                   : "border-border bg-background text-secondary-text hover:text-foreground"
@@ -624,7 +632,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
           </div>
 
           {isUntimedDrill ? (
-            <div className="border-2 md:border-3 border-[#1CB0F6] bg-[#E5F6FF] px-3 md:px-4 py-1 md:py-1.5 text-center rounded-xl ml-auto mr-2 md:mr-4 flex flex-col justify-center shadow-neo-sm">
+            <div className="border-2 md:border-3 border-[#1CB0F6] bg-[#E5F6FF] px-3 md:px-4 py-1 md:py-1.5 text-center rounded-xl shrink-0 md:ml-auto md:mr-4 flex flex-col justify-center shadow-neo-sm">
               <p className="font-mono text-[14px] md:text-xl font-black leading-none tabular-nums text-[#1899D6]">
                 {formatClock(elapsedSeconds)}
               </p>
@@ -635,7 +643,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
           ) : (
             <div
               className={cn(
-                "border-2 md:border-3 rounded-xl px-2 md:px-4 py-1 md:py-1.5 text-center ml-auto mr-2 md:mr-4 shadow-neo-sm",
+                "border-2 md:border-3 rounded-xl px-2 md:px-4 py-1 md:py-1.5 text-center shrink-0 md:ml-auto md:mr-4 shadow-neo-sm",
                 lowTime ? "border-destructive bg-[#FFE5E5]" : "border-border bg-background",
               )}
               role="timer"
@@ -670,14 +678,14 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
         </div>
       </header>
 
-      <div className="mx-auto flex w-full max-w-[1600px] flex-1 lg:min-h-0 flex-col gap-4 px-4 py-4 md:px-6 lg:py-3 lg:flex-row lg:gap-5">
+      <div ref={middleScrollRef} className="mx-auto flex w-full max-w-[1600px] flex-1 min-h-0 overflow-y-auto lg:overflow-hidden flex-col gap-3 px-3 py-3 pb-24 md:px-6 lg:py-3 lg:pb-3 lg:flex-row lg:gap-5 custom-scrollbar">
         {/* question pane */}
         <main className="min-w-0 flex-1 flex flex-col lg:min-h-0">
           {current && (
             <article className="neo-card bg-card overflow-clip relative flex flex-col lg:flex-1 lg:min-h-0">
               <div ref={questionBodyRef} className="lg:flex-1 lg:overflow-y-auto custom-scrollbar">
 
-              <div className="shrink-0 flex flex-wrap items-center gap-3 border-b-3 border-border bg-[#FAFBFF] px-5 py-2.5">
+              <div className="shrink-0 flex flex-wrap items-center gap-x-2 gap-y-1.5 sm:gap-3 border-b-3 border-border bg-[#FAFBFF] px-3.5 py-2 sm:px-5 sm:py-2.5">
                 <span className="font-mono text-[12px] font-bold tracking-widest text-[#1899D6] uppercase">
                   Q{index + 1} / {questions.length}
                 </span>
@@ -685,7 +693,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                   {current.type}
                 </span>
                 {current.source && (
-                  <span className="bg-[#FFC700] text-[#1F2937] border-2 border-[#1F2937] shadow-neo-sm font-black rounded-full px-3.5 py-1 text-[11px] inline-flex items-center gap-1.5 uppercase tracking-wide">
+                  <span className="bg-[#FFC700] text-[#1F2937] border-2 border-[#1F2937] shadow-neo-sm font-black rounded-full px-2.5 py-0.5 sm:px-3.5 sm:py-1 text-[10px] sm:text-[11px] inline-flex items-center gap-1 uppercase tracking-wide max-w-[180px] sm:max-w-none truncate">
                     <Bookmark className="size-3.5 fill-[#1F2937]" strokeWidth={2.5} />
                     {current.source}
                   </span>
@@ -700,7 +708,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                   )}
                 </span>
                 <span
-                  className="truncate font-mono text-[12px] font-bold text-muted-foreground ml-2"
+                  className="truncate font-mono text-[11px] sm:text-[12px] font-bold text-muted-foreground sm:ml-2 max-w-[200px] sm:max-w-none"
                   title={`${current.subject}${current.topic ? ` · ${current.topic}` : ""}`}
                 >
                   {current.subject}
@@ -712,7 +720,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                   onClick={() => setMarked((m) => ({ ...m, [current.id]: !m[current.id] }))}
                   aria-pressed={!!marked[current.id]}
                   className={cn(
-                    "ml-auto inline-flex shrink-0 items-center gap-1.5 border-2 rounded-xl px-3 py-1.5 font-bold text-xs tracking-wide transition-colors shadow-neo-sm min-h-11",
+                    "ml-auto inline-flex shrink-0 items-center gap-1.5 border-2 rounded-xl px-2.5 py-1 sm:px-3 sm:py-1.5 font-bold text-xs tracking-wide transition-colors shadow-neo-sm min-h-9 sm:min-h-11",
                     marked[current.id]
                       ? "border-[#CE82FF] bg-[#CE82FF] text-white"
                       : "border-border bg-white text-foreground hover:-translate-y-0.5",
@@ -857,21 +865,21 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
 
               </div>
               {/* nav footer */}
-              <div className="mt-auto shrink-0 sticky bottom-0 lg:static z-40 flex flex-wrap items-center gap-3 border-t-[3px] border-border bg-[#FAFBFF] px-5 py-2 rounded-b-[13px] shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
+              <div className="mt-auto shrink-0 fixed bottom-0 inset-x-0 pb-safe lg:static lg:pb-2 z-40 flex flex-nowrap sm:flex-wrap items-center gap-1.5 sm:gap-3 border-t-[3px] border-border bg-[#FAFBFF] px-2.5 sm:px-5 py-2 lg:rounded-b-[13px] shadow-[0_-4px_12px_rgba(0,0,0,0.12)] lg:shadow-[0_-4px_6px_-1px_rgba(0,0,0,0.05)]">
                 <button
                   type="button"
                   onClick={() => goTo(index - 1)}
                   disabled={index === 0}
-                  className="inline-flex items-center gap-1.5 border-2 border-border rounded-xl bg-white px-3.5 py-1.5 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
+                  className="inline-flex items-center gap-1.5 border-2 border-border rounded-xl bg-white px-2.5 sm:px-3.5 py-2 lg:py-1.5 min-h-11 lg:min-h-0 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
                 >
                   <ChevronLeft className="size-4" aria-hidden="true" />
-                  Previous
+                  <span className="sm:hidden">Prev</span><span className="hidden sm:inline">Previous</span>
                 </button>
                 <button
                   type="button"
                   onClick={clearResponse}
                   disabled={!isAttempted(responses[current.id] ?? null)}
-                  className="border-2 border-border rounded-xl bg-white px-3.5 py-1.5 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
+                  className="border-2 border-border rounded-xl bg-white px-2.5 sm:px-3.5 py-2 lg:py-1.5 min-h-11 lg:min-h-0 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
                 >
                   Clear
                 </button>
@@ -881,7 +889,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                     type="button"
                     onClick={() => setShowExplanation(prev => ({ ...prev, [current.id]: true }))}
                     disabled={!isAttempted(responses[current.id] ?? null) || showExplanation[current.id]}
-                    className="border-2 border-[#1CB0F6] rounded-xl bg-[#1CB0F6] text-white px-3.5 py-1.5 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0 disabled:border-border disabled:text-muted-foreground disabled:bg-background ml-auto md:ml-3 md:mr-auto"
+                    className="border-2 border-[#1CB0F6] rounded-xl bg-[#1CB0F6] text-white px-2.5 sm:px-3.5 py-2 lg:py-1.5 min-h-11 lg:min-h-0 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0 disabled:border-border disabled:text-muted-foreground disabled:bg-background ml-auto md:ml-3 md:mr-auto"
                   >
                     Check Answer
                   </button>
@@ -891,7 +899,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                   type="button"
                   onClick={() => goTo(index + 1)}
                   disabled={index === questions.length - 1}
-                  className="ml-auto inline-flex items-center gap-1.5 border-2 border-border rounded-xl bg-white px-3.5 py-1.5 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
+                  className="ml-auto inline-flex items-center gap-1.5 border-2 border-border rounded-xl bg-white px-2.5 sm:px-3.5 py-2 lg:py-1.5 min-h-11 lg:min-h-0 font-bold text-xs sm:text-sm tracking-wide transition-all shadow-neo-sm hover:-translate-y-0.5 disabled:opacity-50 disabled:shadow-none disabled:hover:translate-y-0"
                 >
                   Next
                   <ChevronRight className="size-4" aria-hidden="true" />
@@ -901,7 +909,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                 <button
                   type="button"
                   onClick={() => setConfirmSubmit(true)}
-                  className="md:hidden shrink-0 neo-btn bg-primary px-4 py-2 min-h-11 font-bold text-sm tracking-wide text-primary-foreground ml-2"
+                  className="md:hidden shrink-0 neo-btn bg-primary px-3 py-2 min-h-11 font-bold text-xs tracking-wide text-primary-foreground ml-1"
                 >
                   {test.kind === "practice" ? "Finish" : "Submit"}
                 </button>
@@ -999,6 +1007,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                       return (
                         <li key={q.id}>
                           <button
+                            ref={i === index ? mobileActivePillRef : undefined}
                             type="button"
                             onClick={() => goTo(i)}
                             aria-current={i === index ? "true" : undefined}
@@ -1027,7 +1036,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
             </div>
             
             {/* Status Legend */}
-            <div className="flex flex-wrap items-center justify-start sm:justify-between gap-2 mt-2 px-2 lg:mt-4 lg:px-0 border-t-[3px] border-border/10 pt-3">
+            <div className="flex flex-wrap items-center justify-start sm:justify-between gap-1.5 mt-1.5 px-1 lg:mt-4 lg:px-0 border-t-[2px] border-border/20 pt-2">
               <div className="flex items-center gap-1.5 bg-[#58CC02]/15 border-[2px] border-[#58CC02]/40 px-2.5 py-1 rounded-lg text-[10px] font-mono font-black text-[#4CA102] uppercase tracking-wider">
                 <span className="size-2 rounded-full bg-[#58CC02]"></span>
                 Done: {statusCounts.ans + statusCounts.ansMrk}
@@ -1036,7 +1045,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
                 <span className="size-2 rounded-full bg-[#CE82FF]"></span>
                 Flagged: {statusCounts.mrk + statusCounts.ansMrk}
               </div>
-              <div className="flex items-center gap-1.5 bg-gray-100 border-[2px] border-gray-200 px-2.5 py-1 rounded-lg text-[10px] font-mono font-black text-muted-foreground uppercase tracking-wider">
+              <div className="flex items-center gap-1.5 bg-muted border-[2px] border-border px-2.5 py-1 rounded-lg text-[10px] font-mono font-black text-muted-foreground uppercase tracking-wider">
                 <span className="size-2 rounded-full bg-gray-400"></span>
                 Unseen: {statusCounts.notAns + statusCounts.notVis}
               </div>
@@ -1178,7 +1187,7 @@ export function ExamRunner({ test }: { test: TestDefinition }) {
           role="dialog"
           aria-modal="true"
         >
-          <div className="w-full max-w-lg neo-card bg-card p-8 font-mono space-y-6">
+          <div className="w-full max-w-lg neo-card bg-card p-6 sm:p-8 font-mono space-y-6 max-h-[90dvh] overflow-y-auto">
             <div>
               <h2 className="text-2xl font-bold text-foreground font-heading">Submit Exam?</h2>
               <p className="mt-2 text-sm font-medium text-secondary-text">

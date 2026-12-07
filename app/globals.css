@@ -116,7 +116,7 @@
   --background: #0B1120;
   --foreground: #F1F5F9;
   --secondary-text: #94A3B8;
-  --neo-shadow: #020617;
+  --neo-shadow: #64748B;
 
   --card: #131C31;
   --card-foreground: #F1F5F9;
@@ -138,8 +138,8 @@
   --destructive: #FF4B4B;
   --destructive-foreground: #FFFFFF;
 
-  --border: #334155;
-  --input: #334155;
+  --border: #475569;
+  --input: #475569;
   --ring: #38BDF8;
 
   --sidebar: #111827;
@@ -148,7 +148,7 @@
   --sidebar-primary-foreground: #FFFFFF;
   --sidebar-accent: #1E293B;
   --sidebar-accent-foreground: #F1F5F9;
-  --sidebar-border: #334155;
+  --sidebar-border: #94A3B8;
   --sidebar-ring: #38BDF8;
 }
 
@@ -333,9 +333,20 @@
 .dark .bg-\[\#FFB020\] .text-\[\#1F2937\] {
   color: #1F2937 !important;
 }
-.dark .border-\[\#1F2937\] {
-  border-color: var(--border) !important;
+.dark .neo-card:not([class*="border-[#1CB0F6]"]):not([class*="border-[#CE82FF]"]):not([class*="border-[#58CC02]"]):not([class*="border-[#FF9600]"]):not([class*="border-[#E11D48]"]):not([class*="border-[#FF4B4B]"]) {
+  border-color: #D1D5DB;
 }
+.dark .neo-btn:not([class*="border-[#"]) {
+  border-color: #D1D5DB;
+}
+.dark .border-\[\#1F2937\] {
+  border-color: #D1D5DB !important;
+}
+.dark .hover\:bg-\[\#FAFBFF\]:hover,
+.dark .hover\:bg-\[\#F0F4FF\]:hover,
+.dark .hover\:bg-\[\#F1F5F9\]:hover,
+.dark .hover\:bg-\[\#FFF9E5\]:hover,
+.dark .hover\:bg-\[\#FFF1F2\]:hover,
 .dark .hover\:bg-\[\#F3F4F6\]:hover,
 .dark .hover\:bg-\[\#F8FAFC\]:hover,
 .dark .hover\:bg-\[\#E5E7EB\]:hover,
@@ -349,4 +360,11 @@
 }
 .dark .diagram-surface {
   background-color: #ffffff !important;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  max-width: 100%;
+  padding: 0.25rem 0;
 }

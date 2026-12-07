@@ -129,7 +129,7 @@ export function GateCalculator({ onClose }: { onClose: () => void }) {
   }
 
   return (
-    <div className="fixed bottom-6 right-6 z-50 w-80 border-[3px] border-[#1F2937] bg-white shadow-neo rounded-2xl overflow-hidden font-mono select-none">
+    <div className="fixed bottom-3 right-3 sm:bottom-6 sm:right-6 z-50 w-[min(20rem,calc(100vw-1.5rem))] max-h-[85dvh] overflow-y-auto border-[3px] border-[#1F2937] bg-white shadow-neo rounded-2xl font-mono select-none">
       {/* Draggable Header */}
       <div className="bg-[#1CB0F6] border-b-[3px] border-[#1F2937] px-3 py-2.5 text-white flex items-center justify-between font-black text-[11px] uppercase tracking-wider">
         <span className="flex items-center gap-2">

@@ -335,8 +335,8 @@ export function ConsoleDashboard() {
                         const chCompleted = subjectProgress[ch.id]?.completed
                         const chRevised = subjectProgress[ch.id]?.revised
                         return (
-                          <tr key={ch.id} className="grid grid-cols-4 md:table-row bg-slate-50/50 hover:bg-slate-100/50 transition-colors group/ch border-t-[3px] md:border-t-0 border-[#1F2937]">
-                            <td className="col-span-4 block md:table-cell md:sticky md:left-0 md:z-10 bg-[#F8FAFC] group-hover/ch:bg-slate-100 border-b-[3px] md:border-b-0 border-[#1F2937] md:border-r-[3px] py-2.5 md:py-3 px-3 md:px-6 pl-6 md:pl-16 md:border-t-[2px] md:border-dashed md:border-slate-300 transition-colors min-w-0">
+                          <tr key={ch.id} className="grid grid-cols-4 md:table-row bg-muted/40 hover:bg-muted transition-colors group/ch border-t-[3px] md:border-t-0 border-[#1F2937]">
+                            <td className="col-span-4 block md:table-cell md:sticky md:left-0 md:z-10 bg-[#F8FAFC] group-hover/ch:bg-muted border-b-[3px] md:border-b-0 border-[#1F2937] md:border-r-[3px] py-2.5 md:py-3 px-3 md:px-6 pl-6 md:pl-16 md:border-t-[2px] md:border-dashed md:border-slate-300 transition-colors min-w-0">
                               <div className="flex items-center gap-2 md:gap-3 min-w-0">
                                 <div className="size-2 rounded-full bg-slate-300 shrink-0"></div>
                                 <p className={cn(

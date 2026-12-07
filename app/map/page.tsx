@@ -39,7 +39,7 @@ import dynamic from 'next/dynamic'
 
 const Latex = dynamic(() => import('react-latex-next'), {
   ssr: false,
-  loading: () => <div className="animate-pulse bg-gray-200 h-4 rounded w-16 inline-block" />
+  loading: () => <div className="animate-pulse bg-muted h-4 rounded w-16 inline-block" />
 })
 
 type StatusFilter = "all" | "mastered" | "learning" | "untouched"
@@ -70,7 +70,7 @@ const FormattedSummary = ({ summary }: { summary?: string }) => {
               <div className="w-5 h-5 shrink-0 bg-[#1F2937] text-white rounded-full flex items-center justify-center font-heading font-black text-[11px] shadow-sm mt-0.5">
                 {match[1].replace('.', '')}
               </div>
-              <div className="text-[13px] sm:text-[14px] font-bold text-[#374151] leading-relaxed">
+              <div className="text-[13px] sm:text-[14px] font-bold text-secondary-text leading-relaxed">
                 <Latex>{content}</Latex>
               </div>
             </div>
@@ -491,13 +491,13 @@ function MapContent() {
 
           {/* Bottom Row: Search Box */}
           <div className="relative w-full">
-            <Search className="size-4 text-[#1F2937] absolute left-3 top-2.5 md:top-3" strokeWidth={3} />
+            <Search className="size-4 text-muted-foreground absolute left-3 top-2.5 md:top-3" strokeWidth={3} />
             <input
               type="text"
               placeholder="Search concepts (e.g. B+ Trees)..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full h-9 md:h-10 pl-9 pr-4 rounded-full border-[2.5px] border-[#1F2937] text-[13px] font-medium outline-none shadow-neo-sm placeholder:text-[#6B7280] focus:border-[#1F2937] transition-all"
+              className="w-full h-9 md:h-10 pl-9 pr-4 rounded-full border-[2.5px] border-[#1F2937] bg-card text-foreground text-[13px] font-medium outline-none shadow-neo-sm placeholder:text-muted-foreground focus:border-[#1F2937] transition-all"
             />
           </div>
 
@@ -583,7 +583,7 @@ function MapContent() {
               solid: { label: "Solid", color: "bg-[#58CC02] text-white", icon: CheckCircle2 },
               learning: { label: "Learning", color: "bg-[#1CB0F6] text-white", icon: Clock },
               shaky: { label: "Needs Practice", color: "bg-[#FFC800] text-[#1F2937]", icon: AlertTriangle },
-              untouched: { label: "Unvisited", color: "bg-gray-200 text-gray-700", icon: Layers },
+              untouched: { label: "Unvisited", color: "bg-muted text-secondary-text", icon: Layers },
             }
 
             const currentMasteryMeta = masteryBadgeConfig[mastery] || masteryBadgeConfig.untouched
